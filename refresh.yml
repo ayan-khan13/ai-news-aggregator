@@ -1,0 +1,16 @@
+﻿name: Refresh feeds
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      URL: ${{ secrets.API_URL }}
+      TOKEN: ${{ secrets.REFRESH_SECRET }}
+    steps:
+      - run: |
+          curl --fail --silent --show-error --max-time 300 -X POST -H "Authorization: Bearer $TOKEN" "$URL/scheduled"

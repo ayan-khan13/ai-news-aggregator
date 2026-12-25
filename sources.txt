@@ -1,0 +1,10 @@
+﻿OpenAI https://openai.com/news/rss.xml
+Google_Research https://research.google/blog/rss/
+Google_AI https://blog.google/innovation-and-ai/technology/ai/rss/
+Hugging_Face https://huggingface.co/blog/feed.xml
+Microsoft_Research https://www.microsoft.com/en-us/research/feed/
+NVIDIA https://blogs.nvidia.com/blog/category/deep-learning/feed/
+AWS_AI https://aws.amazon.com/blogs/machine-learning/feed/
+BAIR https://bair.berkeley.edu/blog/feed.xml
+Apple https://machinelearning.apple.com/rss.xml
+MIT_CSAIL https://www.csail.mit.edu/rss.xml

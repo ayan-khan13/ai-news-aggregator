@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+psycopg[binary]
+feedparser
+beautifulsoup4
+httpx
+python-dotenv
+pytest
