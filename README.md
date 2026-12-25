@@ -53,23 +53,59 @@ Edit backend/sources.txt and restart the API. Each line contains a name with und
 
 Some blogs cover broader technology or company news. The Google AI feed needed its canonical path. Allen AI returned 404. Meta and Stanford HAI candidates failed XML parsing. DeepMind results varied across checks. These candidates were omitted.
 
-## Deployment
+## Limitations
 
-1. Create a Supabase project and use its direct or IPv4 session pooler URL. Transaction pooling breaks session locks. Run the schema initialization once. Free projects have 500 MB database storage and can pause after a week of inactivity. Monitor growth because articles and usage records accumulate. [Pricing](https://supabase.com/pricing) · [Connections](https://supabase.com/docs/guides/database/connecting-to-postgres)
-2. Set Render root to backend and configure the server environment from .env.example. Use build command `pip install -r requirements.txt -r model-requirements.txt && python embedding.py` and start command `uvicorn main:app --host 0.0.0.0 --port $PORT`. Use one worker to limit memory. Keep persistent data in Supabase. Free instances can sleep after 15 minutes of inactivity and cold starts can delay requests. If memory is constrained, use the smaller build `pip install -r requirements.txt` and GROUPING=lexical. [Render free services](https://render.com/docs/free)
-3. Set Vercel root to frontend, build command to `npm run build`, output to dist and VITE_API_URL to the HTTPS backend origin. Set FRONTEND_ORIGIN on Render to the deployed frontend URL. Hobby is intended for personal noncommercial projects. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
-4. Add GitHub Actions secrets API_URL and REFRESH_SECRET. The workflow on the default branch calls /scheduled at minutes 7 and 37 UTC, with manual dispatch available. Runs can be delayed or dropped. Inactive public repositories can have schedules disabled after 60 days. [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+- **Limited source coverage:** The application collects updates only from
+  its configured sources, so it may miss relevant AI news, tutorials,
+  projects, and career opportunities published elsewhere.
 
-For an empty feed check database connectivity, schema setup and the refresh status. For browser network errors check both origins and cold starts. For missing summaries check feed length, extraction permissions, provider credentials and limits. Never paste credentials into chat or browser code.
+- **Dependence on source availability:** Updates may be delayed or unavailable
+  if a feed or website changes, becomes inaccessible, or restricts access.
 
-## Tests and limitations
+- **Limited article context:** Some feeds provide only a short description.
+  When full article text is unavailable, AI-generated summaries may miss
+  important context.
 
-Run `python -m pytest -q` from backend with the environment activated. Set TEST_DATABASE_URL to a disposable PostgreSQL database for the integration test, which creates a unique test schema. Run `npm run build` from frontend.
+- **AI-generated summaries may be inaccurate:** Summaries and relevance
+  rankings can occasionally be incomplete or incorrect. Users should
+  verify important information using the original source.
 
-Local results included 11 passing tests with temporary PostgreSQL, mocked Groq and mocked extraction. Live feed ingestion succeeded for all ten sources. Edge checks covered search, source selection, bookmark persistence, dashboard and page width at 375, 820 and 1440 pixels. The production build passed with lucide-react directive warnings. No full accessibility audit was performed.
+- **Groq API limits:** AI features share request and token limits.
+  Summaries or digest generation may be temporarily unavailable when the
+  configured budget or provider limits are reached.
 
-The 90.4 MB ONNX model ran locally with FastAPI loaded. A synthetic 32 × 32 token batch peaked at 233,525,248 bytes of Windows process working set. This is a local feasibility check, not a hosted load test. Two representative title pairs scored 0.891 and 0.798. [Model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+- **Free-tier hosting constraints:** The backend may sleep during
+  inactivity, causing delays when the application is opened. Scheduled
+  updates or emails may also be delayed.
 
-Live Groq calls and tokens used were both zero. Account limits, live extraction, output quality, hosted memory, scheduled execution and deployment remain unverified. Coverage is limited to official sources. Bookmarks stay in one browser and do not sync across devices. Free hosting and shared Groq limits can interrupt updates and summaries.
+- **Browser-based bookmarks:** Bookmarks are stored in the user's browser
+  and do not automatically sync across devices or browsers.
 
-Future improvements include independent technology publications, optional accounts and bookmark sync, better grouping and source comparisons, personalized preferences, optional email digests and more reliable hosting.
+- **Limited personalization:** The prototype uses a single set of
+  preferences rather than separate profiles for multiple users.
+
+## Future Improvements
+
+- **Expand source coverage:** Add more reliable sources for AI news,
+  research, tutorials, project ideas, and career opportunities.
+
+- **Add YouTube channel support:** Collect updates from selected channels
+  and summarize them when suitable, permitted text is available.
+
+- **Improve personalization:** Recommend content based on selected
+  interests, saved stories, reading activity, and user feedback.
+
+- **Add user accounts:** Allow users to manage their own preferences,
+  bookmarks, and daily email digests across devices.
+
+- **Improve story grouping:** Use better similarity methods to group
+  related updates while reducing incorrect matches.
+
+- **Improve career discovery:** Add more official career sources and
+  filters for role, location, eligibility, and application deadline.
+
+- **Add an AI news assistant:** Let users ask questions about a selected
+  article, request simpler explanations, and explore practical examples.
+
+- **Improve reliability:** Add monitoring, better retry handling, and
+  deployment options for more consistent updates and email delivery.
